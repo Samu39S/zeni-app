@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeni — Control Minimalista de Caja Chica</title>
+  <meta name="description" content="Zeni es una app independiente y 100% local para gestionar caja chica, facturas cronológicas, desglose mensual, reportes PDF/Excel y respaldos en Google Drive." />
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: rgba(24, 25, 33, 0.72);
+      --gold: #d4af37;
+      --champagne: #f3e5ab;
+      --text: #f7f5f0;
+      --muted: #a8a59e;
+      --border: rgba(212, 175, 55, 0.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(212, 175, 55, 0.16), transparent 42%),
+        radial-gradient(circle at 12% 55%, rgba(109, 122, 156, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 22px 64px; }
+    .hero { text-align: center; margin-bottom: 42px; }
+    .logo {
+      width: 124px; height: 124px; border-radius: 50%;
+      box-shadow: 0 14px 40px rgba(212, 175, 55, 0.25);
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 6vw, 52px);
+      color: var(--champagne);
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      max-width: 600px; margin: 0 auto 28px;
+      color: var(--muted); font-size: 16px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #aa7c11, #d4af37, #f3e5ab);
+      color: #111113; font-weight: 700; text-decoration: none;
+      padding: 14px 26px; border-radius: 14px; font-size: 15px;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); color: var(--text); font-weight: 600;
+      text-decoration: none; padding: 14px 22px; border-radius: 14px;
+      border: 1px solid var(--border); font-size: 14px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin: 36px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 30px rgba(0, 0, 0, 0.35);
+      border-radius: 20px; padding: 22px;
+    }
+    .card h3 {
+      font-family: Georgia, serif; color: var(--champagne);
+      font-size: 18px; margin-bottom: 8px;
+    }
+    .card p { color: var(--muted); font-size: 14px; }
+    .install-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px 24px; margin-top: 12px;
+    }
+    .install-box h2 {
+      font-family: Georgia, serif; font-size: 20px; color: var(--champagne);
+      margin-bottom: 10px;
+    }
+    .install-box ol { padding-left: 20px; color: var(--muted); font-size: 14px; }
+    .install-box li { margin-bottom: 6px; }
+    footer {
+      margin-top: 48px; padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 12px; font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--champagne); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <img src="zeni-icon.png" alt="Logo Zeni" class="logo" />
+      <div class="eyebrow">銭 • Minimalist Petty Cash</div>
+      <h1>Zeni</h1>
+      <p class="subtitle">
+        Control ejecutivo y minimalista de caja chica. Registra facturas con foto, captura o comprobante digital imprimible, visualiza tu desglose mensual por categoría y respalda tus datos en tu propio Google Drive.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://github.com/Samu39S/zeni-app/releases/download/v1.4.1/Zeni-v1.4.1-ACTUAL.apk">
+          Descargar Zeni para Android (APK v1.4.1)
+        </a>
+        <a class="btn-secondary" href="privacidad.html">Política de Privacidad</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>100% Local y Privada</h3>
+        <p>Funciona sin internet. Tus montos, fotos de facturas y reportes viven en tu teléfono con bloqueo biométrico configurable.</p>
+      </article>
+      <article class="card">
+        <h3>Desglose Mensual y Reportes</h3>
+        <p>Analiza cuánto gastas mes a mes, por categoría y por comercio. Exporta PDF ejecutivos, Excel (CSV) o imprime facturas detalladas.</p>
+      </article>
+      <article class="card">
+        <h3>Copia en Google Drive</h3>
+        <p>Inicia sesión con tu cuenta de Google cuando quieras para respaldar o recuperar toda tu caja chica en un dispositivo nuevo con un toque.</p>
+      </article>
+    </section>
+
+    <section class="install-box">
+      <h2>Cómo instalar en Android</h2>
+      <ol>
+        <li>Descarga el archivo <strong>Zeni-v1.4.1-ACTUAL.apk</strong> desde el botón superior.</li>
+        <li>Ábrelo desde tus descargas y permite instalar desde esta fuente si Android lo solicita.</li>
+        <li>¡Listo! Empieza en Modo Local o vincula tu Google Drive desde el inicio.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <span>© 2026 Eiyel Corp • Zeni (com.eiyel.zeni)</span>
+      <span>
+        Soporte: <a href="mailto:eiyel.corp39@gmail.com">eiyel.corp39@gmail.com</a> ·
+        <a href="privacidad.html">Privacidad / Privacy Policy</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
