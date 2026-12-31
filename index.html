@@ -3,150 +3,574 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zeni — Control Minimalista de Caja Chica</title>
-  <meta name="description" content="Zeni es una app independiente y 100% local para gestionar caja chica, facturas cronológicas, desglose mensual, reportes PDF/Excel y respaldos en Google Drive." />
+  <title>Zeni — Caja Chica, Gastos e IA | Control Financiero Local</title>
+  <meta name="description" content="Zeni v1.7.0: controla múltiples cajas chicas multimoneda, escanea facturas con Zeni IA y OCR RD (NCF, RNC, ITBIS), haz arqueos, exporta PDF/Excel con fotos y respalda en Google Drive." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0b0b0e" />
+  <link rel="canonical" href="https://samu39s.github.io/zeni-app/" />
+  <link rel="alternate" hreflang="es" href="https://samu39s.github.io/zeni-app/" />
+  <link rel="alternate" hreflang="en" href="https://samu39s.github.io/zeni-app/" />
+  <link rel="alternate" hreflang="x-default" href="https://samu39s.github.io/zeni-app/" />
+  <link rel="icon" href="zeni-icon.png" />
+  <link rel="apple-touch-icon" href="zeni-icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zeni" />
+  <meta property="og:title" content="Zeni v1.7.0 — Caja Chica, Gastos e IA" />
+  <meta property="og:description" content="Control minimalista y 100% local de múltiples cajas chicas multimoneda con Zeni IA, OCR RD (NCF/RNC/ITBIS), arqueos, reportes PDF/Excel con fotos y copias automáticas en Google Drive." />
+  <meta property="og:url" content="https://samu39s.github.io/zeni-app/" />
+  <meta property="og:image" content="https://samu39s.github.io/zeni-app/og-zeni.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_ES" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zeni v1.7.0 — Caja Chica, Gastos e IA" />
+  <meta name="twitter:description" content="Múltiples cajas chicas multimoneda, Zeni IA con OCR RD (NCF/RNC/ITBIS), presupuestos, arqueos, 8 temas metálicos y Google Drive v4." />
+  <meta name="twitter:image" content="https://samu39s.github.io/zeni-app/og-zeni.jpg" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Zeni",
+          "alternateName": "Zeni: Caja Chica, Gastos e IA",
+          "softwareVersion": "1.7.0",
+          "operatingSystem": "Android, Web",
+          "applicationCategory": "FinanceApplication",
+          "description": "Aplicación independiente y 100% local para gestionar múltiples cajas chicas multimoneda con Zeni IA (Gemini + OCR automático RD con NCF/RNC/ITBIS), presupuestos, arqueos de caja, copias automáticas en Google Drive (v4), 8 temas de acento metálicos y exportación PDF/Excel con fotos adjuntas.",
+          "url": "https://samu39s.github.io/zeni-app/",
+          "downloadUrl": "https://github.com/Samu39S/zeni-app/releases/latest",
+          "image": "https://samu39s.github.io/zeni-app/og-zeni.jpg",
+          "inLanguage": ["es", "en"],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Eiyel Corp",
+            "email": "mailto:eiyel.corp39@gmail.com"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Zeni funciona sin conexión a internet?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí. Zeni está diseñada con arquitectura 100% local: puedes registrar gastos, tomar fotos, consultar cajas chicas, realizar arqueos y exportar PDF/Excel completamente sin internet. La conexión solo es necesaria si usas copias en Google Drive o Zeni IA."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Zeni es gratis o requiere suscripción?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Zeni es completamente gratuita, sin anuncios ni suscripciones obligatorias. Todas las funciones de caja chica, reportes, temas metálicos y respaldos están disponibles sin costo."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo funcionan las copias automáticas en Google Drive?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Si vinculas tu cuenta de Google, Zeni usa el permiso restringido drive.file para guardar y restaurar respaldos automáticos v4 exclusivamente dentro de la carpeta \"Zeni Backups\" en tu propio Google Drive, sin leer otros archivos."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Es obligatorio configurar una clave de Gemini para usar Zeni IA?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. La clave de Google Gemini API (BYOK) es totalmente opcional. Si la configuras en Ajustes, se guarda únicamente en tu dispositivo para habilitar el asistente Zeni IA y el OCR automático de facturas RD (NCF, RNC e ITBIS) directo contra Google."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
   <style>
     :root {
       --bg: #0b0b0e;
-      --surface: rgba(24, 25, 33, 0.72);
+      --surface: rgba(24, 25, 33, 0.74);
+      --surface-strong: rgba(20, 21, 28, 0.9);
       --gold: #d4af37;
       --champagne: #f3e5ab;
       --text: #f7f5f0;
-      --muted: #a8a59e;
+      --muted: #b5b1a8;
       --border: rgba(212, 175, 55, 0.34);
+      --border-soft: rgba(255, 255, 255, 0.14);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 85% 12%, rgba(212, 175, 55, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(212, 175, 55, 0.16), transparent 42%),
         radial-gradient(circle at 12% 55%, rgba(109, 122, 156, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(212, 175, 55, 0.08), transparent 40%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
     }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 22px 64px; }
-    .hero { text-align: center; margin-bottom: 42px; }
+
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 22px 64px; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      margin-bottom: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--champagne);
+      text-decoration: none;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      font-size: 16px;
+    }
+
+    .brand-dot {
+      color: var(--gold);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.12);
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 16px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--champagne);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .hero { text-align: center; margin-bottom: 46px; }
+
     .logo {
-      width: 124px; height: 124px; border-radius: 50%;
-      box-shadow: 0 14px 40px rgba(212, 175, 55, 0.25);
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      box-shadow: 0 14px 40px rgba(212, 175, 55, 0.28);
       margin-bottom: 20px;
+      border: 1px solid rgba(243, 229, 171, 0.35);
     }
+
     .eyebrow {
-      font-size: 11px; font-weight: 700; letter-spacing: 2px;
-      color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
+
     h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(36px, 6vw, 52px);
+      font-size: clamp(38px, 6vw, 56px);
       color: var(--champagne);
       letter-spacing: 1px;
+      line-height: 1.12;
       margin-bottom: 14px;
     }
+
     .subtitle {
-      max-width: 600px; margin: 0 auto 28px;
-      color: var(--muted); font-size: 16px;
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 16px;
     }
+
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
     .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: linear-gradient(135deg, #aa7c11, #d4af37, #f3e5ab);
-      color: #111113; font-weight: 700; text-decoration: none;
-      padding: 14px 26px; border-radius: 14px; font-size: 15px;
+      color: #111113;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-size: 15px;
       box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.36);
+    }
+
     .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--surface); color: var(--text); font-weight: 600;
-      text-decoration: none; padding: 14px 22px; border-radius: 14px;
-      border: 1px solid var(--border); font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
+
+    .btn-secondary:hover {
+      border-color: var(--champagne);
+      background: rgba(32, 33, 44, 0.85);
+    }
+
+    .section-head {
+      text-align: center;
+      margin: 44px 0 20px;
+    }
+
+    .section-head h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 3.6vw, 30px);
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px; margin: 36px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 22px 0 38px;
     }
+
     .card {
       background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 30px rgba(0, 0, 0, 0.35);
-      border-radius: 20px; padding: 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 30px rgba(0, 0, 0, 0.35);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
     .card h3 {
-      font-family: Georgia, serif; color: var(--champagne);
-      font-size: 18px; margin-bottom: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--champagne);
+      font-size: 18px;
+      margin-bottom: 8px;
+      line-height: 1.3;
     }
+
     .card p { color: var(--muted); font-size: 14px; }
+
     .install-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 22px 24px; margin-top: 12px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(243, 229, 171, 0.16), 0 14px 32px rgba(0, 0, 0, 0.38);
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-top: 16px;
     }
+
     .install-box h2 {
-      font-family: Georgia, serif; font-size: 20px; color: var(--champagne);
-      margin-bottom: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      color: var(--champagne);
+      margin-bottom: 12px;
     }
-    .install-box ol { padding-left: 20px; color: var(--muted); font-size: 14px; }
-    .install-box li { margin-bottom: 6px; }
+
+    .install-box ol { padding-left: 20px; color: var(--muted); font-size: 14.5px; }
+    .install-box li { margin-bottom: 8px; }
+    .install-box a { color: var(--champagne); }
+
+    .faq {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 3.4vw, 28px);
+      color: var(--champagne);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .faq details {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: clip;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease;
+    }
+
+    .faq details[open] {
+      border-color: var(--border);
+    }
+
+    .faq summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .faq summary::-webkit-details-marker { display: none; }
+
+    .faq summary::before {
+      content: "";
+      inline-size: 0.55em;
+      block-size: 0.55em;
+      flex-shrink: 0;
+      border-right: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      transform: rotate(-45deg);
+    }
+
+    .faq details[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .faq details p {
+      padding: 0 20px 18px 42px;
+      color: var(--muted);
+      font-size: 14.2px;
+    }
+
+    .faq details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .faq details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .faq summary::before {
+        transition: transform 0.2s ease;
+      }
+
+      .faq details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.28s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+
     footer {
-      margin-top: 48px; padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      gap: 12px; font-size: 13px; color: var(--muted);
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
     }
+
     footer a { color: var(--champagne); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="hero">
-      <img src="zeni-icon.png" alt="Logo Zeni" class="logo" />
-      <div class="eyebrow">銭 • Minimalist Petty Cash</div>
-      <h1>Zeni</h1>
-      <p class="subtitle">
-        Control ejecutivo y minimalista de caja chica. Registra facturas con foto, captura o comprobante digital imprimible, visualiza tu desglose mensual por categoría y respalda tus datos en tu propio Google Drive.
-      </p>
-      <div class="cta-row">
-        <a class="btn-primary" href="https://samu39s.github.io/zeni-web/">
-          Abrir Zeni Web (iPhone / Navegador)
-        </a>
-        <a class="btn-secondary" href="https://github.com/Samu39S/zeni-app/releases/download/v1.4.1/Zeni-v1.4.1-ACTUAL.apk">
-          Descargar APK Android (v1.4.1)
-        </a>
-        <a class="btn-secondary" href="privacidad.html">Política de Privacidad</a>
-      </div>
-    </section>
+  <div class="wrap">
+    <header>
+      <a href="#inicio" class="brand-link">
+        <span>銭 Zeni</span>
+        <span class="brand-dot">v1.7.0</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#funciones">Funciones</a></li>
+          <li><a href="#instalar">Instalar</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://samu39s.github.io/zeni-web/">Zeni Web</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <section class="grid">
-      <article class="card">
-        <h3>100% Local y Privada</h3>
-        <p>Funciona sin internet. Tus montos, fotos de facturas y reportes viven en tu teléfono con bloqueo biométrico configurable.</p>
-      </article>
-      <article class="card">
-        <h3>Desglose Mensual y Reportes</h3>
-        <p>Analiza cuánto gastas mes a mes, por categoría y por comercio. Exporta PDF ejecutivos, Excel (CSV) o imprime facturas detalladas.</p>
-      </article>
-      <article class="card">
-        <h3>Copia en Google Drive</h3>
-        <p>Inicia sesión con tu cuenta de Google cuando quieras para respaldar o recuperar toda tu caja chica en un dispositivo nuevo con un toque.</p>
-      </article>
-    </section>
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <img src="zeni-icon.png" alt="Logo de Zeni" class="logo" width="124" height="124" fetchpriority="high" />
+        <div class="eyebrow">銭 • Minimalist Petty Cash • v1.7.0</div>
+        <h1 id="hero-title">Zeni</h1>
+        <p class="subtitle">
+          Control ejecutivo y minimalista de caja chica, 100% local y privado. Gestiona múltiples cajas multimoneda, escanea facturas con Zeni IA y OCR RD (NCF, RNC e ITBIS), controla presupuestos y arqueos, y respalda automáticamente en tu propio Google Drive.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://samu39s.github.io/zeni-web/">
+            Abrir Zeni Web (iPhone / Navegador)
+          </a>
+          <a class="btn-secondary" href="https://github.com/Samu39S/zeni-app/releases/latest">
+            Descargar APK Android (Última versión)
+          </a>
+          <a class="btn-secondary" href="privacidad.html">Política de Privacidad</a>
+        </div>
+      </section>
 
-    <section class="install-box">
-      <h2>Cómo instalar en Android</h2>
-      <ol>
-        <li>Descarga el archivo <strong>Zeni-v1.4.1-ACTUAL.apk</strong> desde el botón superior.</li>
-        <li>Ábrelo desde tus descargas y permite instalar desde esta fuente si Android lo solicita.</li>
-        <li>¡Listo! Empieza en Modo Local o vincula tu Google Drive desde el inicio.</li>
-      </ol>
-    </section>
+      <section id="funciones" aria-labelledby="funciones-heading">
+        <div class="section-head">
+          <h2 id="funciones-heading">Novedades y funciones en Zeni v1.7.0</h2>
+          <p>Precisión contable, estética Liquid Glass y control total de tus datos en el dispositivo.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="card-badge">Inteligencia Artificial</span>
+            <h3>Zeni IA + OCR Automático RD</h3>
+            <p>Asistente Gemini integrado (clave propia BYOK opcional) que lee fotos y capturas de facturas dominicanas detectando NCF, RNC, ITBIS, comercio y fecha al instante.</p>
+          </article>
+          <article class="card">
+            <span class="card-badge">Organización</span>
+            <h3>Múltiples Cajas Chicas Multimoneda</h3>
+            <p>Separa proyectos, sucursales o fondos personales con monedas independientes (DOP, USD, EUR y más), saldo en tiempo real e historial cronológico.</p>
+          </article>
+          <article class="card">
+            <span class="card-badge">Respaldo</span>
+            <h3>Copias Automáticas en Google Drive (v4)</h3>
+            <p>Respaldo incremental y restauración con un toque dentro de tu carpeta privada «Zeni Backups», usando únicamente el permiso restringido <code>drive.file</code>.</p>
+          </article>
+          <article class="card">
+            <span class="card-badge">Control Financiero</span>
+            <h3>Presupuestos y Arqueos de Caja</h3>
+            <p>Define límites de gasto con alertas preventivas, registra reposiciones y ejecuta arqueos de efectivo físico comparando saldo esperado contra contado.</p>
+          </article>
+          <article class="card">
+            <span class="card-badge">Diseño</span>
+            <h3>8 Temas de Acento Metálicos</h3>
+            <p>Personaliza tu interfaz Liquid Glass en modo claro u oscuro con 8 acabados metálicos de lujo, bloqueo biométrico y soporte completo Español / Inglés.</p>
+          </article>
+          <article class="card">
+            <span class="card-badge">Exportación</span>
+            <h3>PDF y Excel con Fotos Adjuntas</h3>
+            <p>Genera reportes ejecutivos PDF con comprobantes e imágenes adjuntas, hojas de cálculo Excel (CSV) y facturas digitales imprimibles listas para firma.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="instalar" class="install-box" aria-labelledby="instalar-heading">
+        <h2 id="instalar-heading">Cómo instalar Zeni v1.7.0 en Android</h2>
+        <ol>
+          <li>Abre la <a href="https://github.com/Samu39S/zeni-app/releases/latest">última versión en GitHub Releases</a> desde el botón superior y descarga el APK oficial de Zeni.</li>
+          <li>Ábrelo desde tus descargas y permite la instalación desde esta fuente si Android lo solicita.</li>
+          <li>Empieza al instante en Modo Local y, si lo deseas, vincula tu Google Drive o tu propia clave de Gemini para activar Zeni IA.</li>
+        </ol>
+      </section>
+
+      <section id="faq" class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Preguntas frecuentes</h2>
+        <details>
+          <summary>¿Zeni funciona sin conexión a internet?</summary>
+          <p>Sí. Zeni está diseñada con arquitectura 100% local: puedes registrar gastos, tomar fotos, consultar cajas chicas, realizar arqueos y exportar PDF/Excel completamente sin internet. La conexión solo es necesaria si usas copias en Google Drive o Zeni IA.</p>
+        </details>
+        <details>
+          <summary>¿Zeni es gratis o requiere suscripción?</summary>
+          <p>Zeni es completamente gratuita, sin anuncios ni suscripciones obligatorias. Todas las funciones de caja chica, reportes, temas metálicos y respaldos están disponibles sin costo.</p>
+        </details>
+        <details>
+          <summary>¿Cómo funcionan las copias automáticas en Google Drive?</summary>
+          <p>Si vinculas tu cuenta de Google, Zeni usa el permiso restringido <code>drive.file</code> para guardar y restaurar respaldos automáticos v4 exclusivamente dentro de la carpeta «Zeni Backups» en tu propio Google Drive, sin leer otros archivos.</p>
+        </details>
+        <details>
+          <summary>¿Es obligatorio configurar una clave de Gemini para usar Zeni IA?</summary>
+          <p>No. La clave de Google Gemini API (BYOK) es totalmente opcional. Si la configuras en Ajustes, se guarda únicamente en tu dispositivo para habilitar el asistente Zeni IA y el OCR automático de facturas RD (NCF, RNC e ITBIS) directo contra Google.</p>
+        </details>
+      </section>
+    </main>
 
     <footer>
-      <span>© 2026 Eiyel Corp • Zeni (com.eiyel.zeni)</span>
+      <span>© 2026 Eiyel Corp • Zeni v1.7.0 (com.eiyel.zeni)</span>
       <span>
         Soporte: <a href="mailto:eiyel.corp39@gmail.com">eiyel.corp39@gmail.com</a> ·
-        <a href="privacidad.html">Privacidad / Privacy Policy</a>
+        <a href="privacidad.html">Privacidad / Privacy Policy</a> ·
+        <a href="https://github.com/Samu39S/zeni-app/releases/latest">Releases</a>
       </span>
     </footer>
-  </main>
+  </div>
 </body>
 </html>

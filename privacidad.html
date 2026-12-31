@@ -3,71 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Política de Privacidad / Privacy Policy — Zeni</title>
+  <title>Política de Privacidad / Privacy Policy — Zeni v1.7.0</title>
+  <meta name="description" content="Política de Privacidad bilingüe (ES/EN) de Zeni v1.7.0 (com.eiyel.zeni): almacenamiento 100% local, permisos mínimos, copias en Google Drive (drive.file) y uso opcional de Google Gemini API con clave propia (BYOK)." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0b0b0e" />
+  <link rel="canonical" href="https://samu39s.github.io/zeni-app/privacidad.html" />
+  <link rel="icon" href="zeni-icon.png" />
+  <link rel="apple-touch-icon" href="zeni-icon.png" />
   <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: rgba(20, 21, 28, 0.9);
+      --gold: #d4af37;
+      --champagne: #f3e5ab;
+      --text: #f7f5f0;
+      --body: #d6d3cb;
+      --muted: #a8a49b;
+      --border: rgba(212, 175, 55, 0.35);
+      --border-soft: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0b0b0e; color: #f7f5f0; line-height: 1.65;
-      margin: 0; padding: 36px 20px 64px;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(212, 175, 55, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      margin: 0;
+      padding: 24px 20px 64px;
+      min-height: 100vh;
     }
-    .container {
-      max-width: 780px; margin: 0 auto;
-      background: #14151c; border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 18px; padding: 32px;
+
+    .shell {
+      max-width: 820px;
+      margin: 0 auto;
     }
-    h1 { font-family: Georgia, serif; color: #f3e5ab; margin-top: 0; }
-    h2 { font-family: Georgia, serif; color: #d4af37; margin-top: 26px; font-size: 19px; }
-    p, li { color: #d6d3cb; font-size: 14.5px; }
-    hr { border: none; border-top: 1px solid rgba(212, 175, 55, 0.25); margin: 34px 0; }
-    a { color: #f3e5ab; }
-    .meta { font-size: 12.5px; color: #9c988f; margin-bottom: 18px; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+    }
+
+    .brand {
+      color: var(--champagne);
+      text-decoration: none;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--champagne);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    main.container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--champagne);
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: clamp(26px, 4vw, 34px);
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--gold);
+      margin-top: 26px;
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .english-block h2 {
+      font-size: clamp(22px, 3.4vw, 28px);
+      color: var(--champagne);
+      margin-top: 0;
+    }
+
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--gold);
+      margin-top: 24px;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    p, li { color: var(--body); font-size: 14.5px; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    hr { border: none; border-top: 1px solid rgba(212, 175, 55, 0.28); margin: 36px 0; }
+    a { color: var(--champagne); }
+    code {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 0.92em;
+      color: var(--champagne);
+    }
+
+    .meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .callout {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Política de Privacidad — Zeni</h1>
-    <div class="meta">Última actualización: Diciembre 2026 • Paquete: com.eiyel.zeni • Desarrollador: Eiyel Corp</div>
+  <div class="shell">
+    <header>
+      <a href="index.html" class="brand">銭 Zeni</a>
+      <nav aria-label="Navegación de privacidad">
+        <ul>
+          <li><a href="index.html">← Inicio</a></li>
+          <li><a href="https://samu39s.github.io/zeni-web/">Abrir Zeni Web</a></li>
+          <li><a href="#english">English</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <p><strong>Zeni</strong> es una aplicación de gestión de caja chica y facturas diseñada con un enfoque <strong>100% local y privado</strong>. Respetamos tu privacidad y no vendemos, alquilamos ni compartimos tu información financiera con terceros.</p>
+    <main class="container">
+      <h1>Política de Privacidad — Zeni</h1>
+      <div class="meta">Última actualización: Diciembre 2026 • Versión: v1.7.0 • Paquete: com.eiyel.zeni • Desarrollador: Eiyel Corp</div>
 
-    <h2>1. Datos que se guardan en tu dispositivo</h2>
-    <p>Toda la información que registras en Zeni (montos iniciales, reposiciones, facturas, categorías, notas e imágenes de comprobantes) se almacena exclusivamente en la memoria local de tu dispositivo móvil. No mantenemos servidores propios que recopilen tus registros contables.</p>
+      <p><strong>Zeni</strong> es una aplicación de gestión de caja chica, presupuestos, arqueos y facturas diseñada con un enfoque <strong>100% local y privado</strong>. Respetamos tu privacidad y no vendemos, alquilamos ni compartimos tu información financiera con terceros.</p>
 
-    <h2>2. Permisos del dispositivo</h2>
-    <ul>
-      <li><strong>Cámara y Galería / Imágenes:</strong> se utilizan únicamente cuando eliges fotografiar una factura física o seleccionar una captura de pantalla para adjuntarla a un registro.</li>
-      <li><strong>Biometría (Huella / Face ID):</strong> se utiliza de forma local a través del sistema operativo para proteger el acceso a la aplicación si activas el bloqueo biométrico en Ajustes.</li>
-    </ul>
+      <h2>1. Datos que se guardan en tu dispositivo</h2>
+      <p>Toda la información que registras en Zeni (múltiples cajas chicas multimoneda, montos iniciales, reposiciones, presupuestos, arqueos, facturas, categorías, notas, temas y fotografías de comprobantes) se almacena exclusivamente en la memoria local de tu dispositivo. No mantenemos servidores propios que recopilen tus registros contables.</p>
 
-    <h2>3. Inicio de sesión con Google y copias de seguridad en Google Drive (Opcional)</h2>
-    <p>Si decides iniciar sesión con tu cuenta de Google, Zeni solicita únicamente tu perfil básico (nombre, correo y foto de perfil para mostrarlo en Ajustes) y el permiso limitado <code>https://www.googleapis.com/auth/drive.file</code>.</p>
-    <p>Este permiso restringido permite a Zeni crear y restaurar copias de seguridad exclusivamente dentro de la carpeta <strong>"Zeni Backups"</strong> creada por la propia aplicación en tu Google Drive personal. Zeni nunca lee, modifica ni elimina otros archivos de tu Google Drive.</p>
+      <h2>2. Permisos del dispositivo</h2>
+      <ul>
+        <li><strong>Cámara y Galería / Imágenes:</strong> se utilizan únicamente cuando eliges fotografiar una factura física o seleccionar una captura de pantalla para adjuntarla a un registro o exportarla en PDF/Excel.</li>
+        <li><strong>Biometría (Huella / Face ID):</strong> se procesa de forma local a través del sistema operativo para proteger el acceso a la aplicación si activas el bloqueo biométrico en Ajustes.</li>
+      </ul>
 
-    <h2>4. Eliminación de datos y contacto</h2>
-    <p>Puedes eliminar todos tus datos locales desinstalando la aplicación o borrando los datos de almacenamiento desde los ajustes de Android. Para eliminar copias en Google Drive, basta con borrar la carpeta <strong>"Zeni Backups"</strong> en tu cuenta de Google Drive.</p>
-    <p>Si tienes dudas o solicitudes relacionadas con privacidad, escríbenos a: <a href="mailto:eiyel.corp39@gmail.com">eiyel.corp39@gmail.com</a>.</p>
+      <h2>3. Inicio de sesión con Google y copias automáticas en Google Drive (v4, Opcional)</h2>
+      <p>Si decides iniciar sesión con tu cuenta de Google, Zeni solicita únicamente tu perfil básico (nombre, correo y foto de perfil para mostrarlo en Ajustes) y el permiso limitado <code>https://www.googleapis.com/auth/drive.file</code>.</p>
+      <p>Este permiso restringido permite a Zeni crear y restaurar copias de seguridad manuales y automáticas (<code>v4</code>) exclusivamente dentro de la carpeta <strong>«Zeni Backups»</strong> creada por la propia aplicación en tu Google Drive personal. Zeni nunca lee, modifica ni elimina otros archivos de tu Google Drive.</p>
 
-    <hr />
+      <h2>4. Zeni IA y Google Gemini API (BYOK — clave propia del usuario, opcional)</h2>
+      <div class="callout">
+        <p><strong>Cero intermediarios:</strong> la función <strong>Zeni IA</strong> y el <strong>OCR automático de facturas RD (NCF, RNC e ITBIS)</strong> funcionan únicamente bajo el modelo <em>Bring Your Own Key (BYOK)</em>.</p>
+      </div>
+      <ul>
+        <li><strong>Clave almacenada localmente:</strong> tu clave de Google Gemini API es completamente opcional y se guarda solo en tu dispositivo; Eiyel Corp nunca recibe ni almacena esa clave.</li>
+        <li><strong>Comunicación directa con Google:</strong> cuando activas y ejecutas una consulta a Zeni IA o un escaneo OCR, el texto o la imagen seleccionada se envía directamente desde tu dispositivo a la API de Google Gemini utilizando tu propia clave, bajo las condiciones y política de privacidad de Google.</li>
+        <li><strong>Nunca pasa por servidores del desarrollador:</strong> Eiyel Corp no enruta, registra ni retiene tus prompts, facturas ni respuestas de IA en servidores propios. Puedes eliminar tu clave y desactivar Zeni IA en cualquier momento desde Ajustes.</li>
+      </ul>
 
-    <h1>Privacy Policy — Zeni (English)</h1>
-    <div class="meta">Last updated: December 2026 • Package: com.eiyel.zeni • Developer: Eiyel Corp</div>
+      <h2>5. Eliminación de datos y contacto</h2>
+      <p>Puedes eliminar todos tus datos locales desinstalando la aplicación o borrando los datos de almacenamiento desde los ajustes de Android. Para eliminar copias en Google Drive, basta con borrar la carpeta <strong>«Zeni Backups»</strong> en tu cuenta de Google Drive.</p>
+      <p>Si tienes dudas o solicitudes relacionadas con privacidad, escríbenos a: <a href="mailto:eiyel.corp39@gmail.com">eiyel.corp39@gmail.com</a>.</p>
 
-    <p><strong>Zeni</strong> is a local-first petty cash and receipt tracking app. We do not sell, rent, or share your financial data with any third party.</p>
+      <hr />
 
-    <h2>1. Local Data Storage</h2>
-    <p>All petty cash balances, invoices, top-ups, categories, notes, and receipt photos are stored locally on your device. Zeni does not collect or transmit your accounting records to developer servers.</p>
+      <section lang="en" id="english" class="english-block" aria-labelledby="en-privacy-heading">
+        <h2 id="en-privacy-heading">Privacy Policy — Zeni (English)</h2>
+        <div class="meta">Last updated: December 2026 • Version: v1.7.0 • Package: com.eiyel.zeni • Developer: Eiyel Corp</div>
 
-    <h2>2. Device Permissions</h2>
-    <ul>
-      <li><strong>Camera &amp; Photos:</strong> used strictly when you capture a physical receipt or import a screenshot for an invoice entry.</li>
-      <li><strong>Biometrics:</strong> handled exclusively by the device OS to optionally lock access to the app.</li>
-    </ul>
+        <p><strong>Zeni</strong> is a local-first petty cash, budget, audit, and receipt tracking app. We do not sell, rent, or share your financial data with any third party.</p>
 
-    <h2>3. Optional Google Sign-In &amp; Google Drive Backups</h2>
-    <p>If you choose to sign in with Google, Zeni requests your basic profile (name, email, avatar) and the restricted <code>https://www.googleapis.com/auth/drive.file</code> scope solely to upload and restore your backups inside the app-created <strong>"Zeni Backups"</strong> folder in your own Google Drive. Zeni cannot access any other files in your Drive.</p>
+        <h3>1. Local Data Storage</h3>
+        <p>All multi-currency petty cash funds, balances, invoices, top-ups, budgets, cash audits, categories, notes, theme preferences, and receipt photos are stored locally on your device. Zeni does not collect or transmit your accounting records to developer servers.</p>
 
-    <h2>4. Data Deletion &amp; Contact</h2>
-    <p>Delete local data at any time via Android app settings or by uninstalling Zeni. Delete cloud backups by removing the <strong>"Zeni Backups"</strong> folder from your Google Drive. Contact: <a href="mailto:eiyel.corp39@gmail.com">eiyel.corp39@gmail.com</a>.</p>
+        <h3>2. Device Permissions</h3>
+        <ul>
+          <li><strong>Camera &amp; Photos:</strong> used strictly when you capture a physical receipt or import a screenshot for an invoice entry or PDF/Excel export.</li>
+          <li><strong>Biometrics:</strong> handled exclusively by the device OS to optionally lock access to the app.</li>
+        </ul>
+
+        <h3>3. Optional Google Sign-In &amp; Google Drive Auto-Backups (v4)</h3>
+        <p>If you choose to sign in with Google, Zeni requests your basic profile (name, email, avatar) and the restricted <code>https://www.googleapis.com/auth/drive.file</code> scope solely to upload and restore manual or automatic backups (<code>v4</code>) inside the app-created <strong>"Zeni Backups"</strong> folder in your own Google Drive. Zeni cannot access any other files in your Drive.</p>
+
+        <h3>4. Optional Zeni AI &amp; Google Gemini API (BYOK — Bring Your Own Key)</h3>
+        <div class="callout">
+          <p><strong>Direct-to-Google only:</strong> <strong>Zeni AI</strong> and automatic <strong>DR receipt OCR (NCF, RNC &amp; ITBIS)</strong> operate strictly under a Bring Your Own Key (BYOK) model.</p>
+        </div>
+        <ul>
+          <li><strong>Key stored on device:</strong> providing a Google Gemini API key is completely optional and stored strictly on your device. Eiyel Corp never sees or collects your key.</li>
+          <li><strong>Direct API requests:</strong> only when you invoke Zeni AI or receipt OCR does the selected text or receipt image travel directly from your device to Google's Gemini API under your own API key and Google's privacy terms.</li>
+          <li><strong>Never routed through developer servers:</strong> Eiyel Corp does not proxy, log, or store your prompts, receipts, or AI outputs. You can remove your key at any time in Settings.</li>
+        </ul>
+
+        <h3>5. Data Deletion &amp; Contact</h3>
+        <p>Delete local data at any time via Android app settings or by uninstalling Zeni. Delete cloud backups by removing the <strong>"Zeni Backups"</strong> folder from your Google Drive. Contact: <a href="mailto:eiyel.corp39@gmail.com">eiyel.corp39@gmail.com</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Eiyel Corp • Zeni v1.7.0 (com.eiyel.zeni) · <a href="index.html">Inicio</a>
+    </footer>
   </div>
 </body>
 </html>
